@@ -28,16 +28,29 @@ Function Get-BobResponse() {
         [string]$HeyBob
     )
     $UpperCaseBob = $HeyBob.ToUpper()
-    $QuestionMarkBob = $HeyBob.Contains("?")
-    
-     if ($QuestionMarkBob){
-        return "Sure."
-        } elseif ($HeyBob -ceq $UpperCaseBob) {
-            return "Whoa, chill out!"
-            
-        }elseif ($QuestionMarkBob -and $HeyBob -ceq $UpperCaseBob){
+    $QuestionMarkBob = $HeyBob.trim().EndsWith("?")
 
-            return "Calm down, I know what I'm doing!"
+    
+     if ($QuestionMarkBob -and $HeyBob -ceq $UpperCaseBob -and $HeyBob -match "[A-Z]"){
+        return "Calm down, I know what I'm doing!"
+
+
+        }elseif ([string]::IsNullOrWhiteSpace($HeyBob)) {
+            return "Fine. Be that way!" 
+            
+
+        }elseif ($QuestionMarkBob){
+            return "Sure."
+
+
+        }elseif ($HeyBob -ceq $UpperCaseBob -and $HeyBob -match "[A-Z]") {
+            return "Whoa, chill out!"
+           
+        
+        }else{
+            return "Whatever."
         }
     Throw "Please implement this function"
-} Get-BobResponse -HeyBob "HHIJKJIJIOI?"
+} Get-BobResponse -HeyBob   "Okay if like my  spacebar  quite a bit   ? "
+
+                                
